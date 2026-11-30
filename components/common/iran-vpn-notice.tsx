@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
 const BUTTON_SIZE = 60;
@@ -7,18 +8,20 @@ const BUTTON_BOTTOM = 20;
 const BUTTON_RIGHT = 20;
 
 export function IranVpnNotice() {
+  const pathname = usePathname();
   const [show, setShow] = useState(false);
 
   useEffect(() => {
+    if (pathname?.startsWith("/demo")) return;
     const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
     const lang = navigator.language || "";
     const isIranian = tz === "Asia/Tehran" || lang.startsWith("fa");
     const dismissed =
       localStorage.getItem("iran-vpn-notice-dismissed") === "1";
     if (isIranian && !dismissed) setShow(true);
-  }, []);
+  }, [pathname]);
 
-  if (!show) return null;
+  if (!show || pathname?.startsWith("/demo")) return null;
 
   return (
     <>
