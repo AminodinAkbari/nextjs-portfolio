@@ -16,10 +16,10 @@ export const routesConfig: any = {
       title: "Skills",
       href: "/skills",
     },
-    {
-      title: "Blogs",
-      href: "/blogs",
-    },
+    // {
+    //   title: "Blogs",
+    //   href: "/blogs",
+    // },
     {
       title: "Contact",
       href: "/contact",
