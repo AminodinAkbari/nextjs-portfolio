@@ -978,3 +978,54 @@ body:has(.party-shop-root) iframe[src*="convot"] {
     animation: none !important;
   }
 }
+
+/* ─── Standalone Demo: /demo/fashion-store (Strictly Scoped Isolation) ───────── */
+
+body:has(.fashion-store-root) {
+  background-color: #fafafa !important;
+  color: #111111 !important;
+}
+
+body:has(.fashion-store-root) [id*="convot"],
+body:has(.fashion-store-root) [class*="convot"],
+body:has(.fashion-store-root) iframe[src*="convot"] {
+  display: none !important;
+  pointer-events: none !important;
+  visibility: hidden !important;
+}
+
+.fashion-store-root {
+  min-height: 100vh;
+  color: #111111;
+  background-color: #fafafa;
+  font-family: var(--font-vazirmatn), system-ui, -apple-system, sans-serif;
+  isolation: isolate;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.fashion-store-root ol,
+.fashion-store-root ul,
+.fashion-store-root menu {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.fashion-store-root ::selection {
+  background-color: #111111;
+  color: #ffffff;
+}
+
+.fashion-store-root .fashion-custom-scrollbar::-webkit-scrollbar {
+  width: 5px;
+}
+.fashion-store-root .fashion-custom-scrollbar::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+.fashion-store-root .fashion-custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #c2c2c2;
+  border-radius: 4px;
+}
+.fashion-store-root .fashion-custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #999999;
+}
