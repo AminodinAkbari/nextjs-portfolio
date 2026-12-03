@@ -1,0 +1,81 @@
+/* Strictly isolated styling for /demo/jewerly-store */
+
+body:has(.jewerly-store-root) {
+  background-color: #0a0a0c !important;
+  color: #f5f3ee !important;
+}
+
+body:has(.jewerly-store-root) [id*="convot"],
+body:has(.jewerly-store-root) [class*="convot"],
+body:has(.jewerly-store-root) iframe[src*="convot"] {
+  display: none !important;
+  pointer-events: none !important;
+  visibility: hidden !important;
+}
+
+.jewerly-store-root {
+  --background: 240 9% 4%;
+  --foreground: 43 29% 95%;
+  --border: 240 11% 11%;
+  --ring: 46 65% 52%;
+  position: relative;
+  min-height: 100vh;
+  background-color: #0a0a0c;
+  color: #f5f3ee;
+  font-family: var(--font-vazirmatn), system-ui, -apple-system, sans-serif;
+  isolation: isolate;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.jewerly-store-root ol,
+.jewerly-store-root ul,
+.jewerly-store-root menu {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.jewerly-store-root ::selection {
+  background-color: #d4af37;
+  color: #0a0a0c;
+}
+
+.jewerly-store-root .jewelry-spotlight {
+  background: radial-gradient(
+    circle at 50% 42%,
+    rgba(212, 175, 55, 0.14) 0%,
+    rgba(212, 175, 55, 0.04) 42%,
+    transparent 74%
+  );
+}
+
+.jewerly-store-root .jewelry-silver-spotlight {
+  background: radial-gradient(
+    circle at 50% 42%,
+    rgba(200, 205, 212, 0.12) 0%,
+    rgba(200, 205, 212, 0.03) 42%,
+    transparent 74%
+  );
+}
+
+.jewerly-store-root .gold-hairline {
+  border-color: rgba(212, 175, 55, 0.22);
+}
+
+.jewerly-store-root .jewerly-scrollbar::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.jewerly-store-root .jewerly-scrollbar::-webkit-scrollbar-track {
+  background: #0a0a0c;
+}
+
+.jewerly-store-root .jewerly-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(212, 175, 55, 0.35);
+  border-radius: 3px;
+}
+
+.jewerly-store-root .jewerly-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(212, 175, 55, 0.6);
+}

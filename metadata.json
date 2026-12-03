@@ -1,0 +1,8 @@
+{
+  "name": "Aminodin Akbari Portfolio",
+  "description": "Developer portfolio, projects showcase, blog posts, and interactive web demos.",
+  "permissions": [],
+  "capabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
