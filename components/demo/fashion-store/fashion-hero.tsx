@@ -99,7 +99,7 @@ export function FashionHero({
               <div className="relative w-full aspect-[4/5] rounded-xl overflow-hidden bg-[#F0F0F0]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=1000&q=80"
+                  src="/demo/fashion-store/hero.webp"
                   alt="کت تک پشمی اورسایز نوآر استودیو"
                   className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700 ease-out"
                 />

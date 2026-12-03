@@ -979,6 +979,18 @@ body:has(.party-shop-root) iframe[src*="convot"] {
   }
 }
 
+@font-face {
+  font-family: "Vazirmatn";
+  font-style: normal;
+  font-weight: 300 900;
+  font-display: swap;
+  src: url("/demo/fashion-store/fonts/Vazirmatn-Variable.woff2") format("woff2");
+}
+
+.vazirmatn {
+  font-family: "Vazirmatn", system-ui, -apple-system, sans-serif;
+}
+
 /* ─── Standalone Demo: /demo/fashion-store (Strictly Scoped Isolation) ───────── */
 
 body:has(.fashion-store-root) {

@@ -80,7 +80,7 @@ export const FASHION_PRODUCTS: FashionProduct[] = [
     reviewsCount: 38,
     stockCount: 6,
     description:
-      "کت تک طراحی شده با الگوی ژاپنی معاصر و کات اورسایز. بافته شده از ۱۰۰٪ پشم ویرجین طبیعی با مقاومت بالا در برابر چروکیدگی و حفظ فرم ساختاری اندام.",
+      "کت تک طراحی شده با الگوی ژاپنی معاصر و کات اورسایز. بافته شده از ۱۰۰٪ پشم طبیعی ویرجین با مقاومیت بالا در برابر چروکیدگی و حفظ فرم ساختاری اندام.",
     material: "۱۰۰٪ پشم طبیعی ویرجین، آستر ابریشم توییل تنفس‌پذیر",
     details: [
       "دوخت صنعتی تمام مغزی با کوک‌های ظریف دست‌دوز در یقه",
@@ -94,10 +94,8 @@ export const FASHION_PRODUCTS: FashionProduct[] = [
       { name: "شتری گرم", hex: "#8F7255" },
       { name: "مشکی مات", hex: "#121212" },
     ],
-    image:
-      "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=900&q=80",
-    secondaryImage:
-      "https://images.unsplash.com/photo-1544441893-675973e31985?auto=format&fit=crop&w=900&q=80",
+    image: "/demo/fashion-store/hero.webp",
+    secondaryImage: "/demo/fashion-store/product-2.webp",
   },
   {
     id: "ns-02",
@@ -113,8 +111,8 @@ export const FASHION_PRODUCTS: FashionProduct[] = [
     reviewsCount: 64,
     stockCount: 4,
     description:
-      "کیف دوشی هندسی ساخته شده از چرم تمام‌دانه دباغی شده گیاهی. با گذر زمان پاتینای فوق‌العاده‌ای به خود گرفته و هویت شخصی شما را بازتاب می‌دهد.",
-    material: "۱۰۰٪ چرم طبیعی فول گرین ایتالیایی، یراق‌آلات برنجی مات",
+      "کیف دوشی هندسی feita از چرم تمام‌دانه دباغی شده گیاهی. با گذر زمان پاتینای فوق‌العاده‌ای به خود گرفته و هویت شخصی شما را بازتاب می‌دهد.",
+    material: "۱۰۰٪ چرم طبیعی فول گرین ایتالایی، یراق‌آلات برنجی مات",
     details: [
       "محفظه اصلی جادار سازگار با تبلت و نوت‌بوک تا ۱۰ اینچ",
       "بند دوشی قابل تنظیم با سگک سفارشی برس خورده",
@@ -125,12 +123,10 @@ export const FASHION_PRODUCTS: FashionProduct[] = [
     colors: [
       { name: "مشکی نوآر", hex: "#171717" },
       { name: "قهوه‌ای اسپرسو", hex: "#3D2A1D" },
-      { name: "شنی مات", hex: "#A39788" },
+      { name: "شنی_mat", hex: "#A39788" },
     ],
-    image:
-      "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=900&q=80",
-    secondaryImage:
-      "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=900&q=80",
+    image: "/demo/fashion-store/product-3.webp",
+    secondaryImage: "/demo/fashion-store/product-4.webp",
   },
   {
     id: "ns-03",
@@ -147,11 +143,11 @@ export const FASHION_PRODUCTS: FashionProduct[] = [
     stockCount: 9,
     description:
       "فریم مجسمه‌وار تراش‌خورده از استات پنبه‌ای سلولزی بدون مشتقات نفتی. لنزهای ضدخش با بالاترین استاندارد حفاظت اشعه ماورای بنفش و دیدی بدون اعوجاج.",
-    material: "استات ارگانیک ایتالیایی Mazzucchelli، لولای پنج‌پین آلمانی",
+    material: "استات ارگانیک ایتالایی Mazzucchelli، لولای پنج‌پین آلمانی",
     details: [
       "لنز پلی‌کربنات فوق سبک با پوشش ۷ لایه آنتی رفلکس",
       "حفاظت کامل ۱۰۰٪ در برابر پرتوهای مضر UVA و UVB",
-      "پدهای بینی یکپارچه ارگونومیک سازگار با فرم بینی شرقی",
+      "پدهای بینی یکپارچه Arduino سازگار با فرم بینی شرقی",
       "همراه با هاردکیس چرم فشرده و دستمال میکروفیبر کتان",
     ],
     sizes: ["فری‌سایز استاندارد"],
@@ -160,10 +156,8 @@ export const FASHION_PRODUCTS: FashionProduct[] = [
       { name: "مشکی آبنوسی", hex: "#0F0F0F" },
       { name: "زیتونی دودی", hex: "#424A3D" },
     ],
-    image:
-      "https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=900&q=80",
-    secondaryImage:
-      "https://images.unsplash.com/photo-1572635196237-14b3f281503f?auto=format&fit=crop&w=900&q=80",
+    image: "/demo/fashion-store/product-5.webp",
+    secondaryImage: "/demo/fashion-store/product-6.webp",
   },
   {
     id: "ns-04",
@@ -191,10 +185,8 @@ export const FASHION_PRODUCTS: FashionProduct[] = [
       { name: "سیلور برس‌خورده", hex: "#B8B8B8" },
       { name: "مشکی مات اوبسیدین", hex: "#1A1A1A" },
     ],
-    image:
-      "https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=900&q=80",
-    secondaryImage:
-      "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=900&q=80",
+    image: "/demo/fashion-store/product-7.webp",
+    secondaryImage: "/demo/fashion-store/product-8.webp",
   },
   {
     id: "ns-05",
@@ -215,7 +207,7 @@ export const FASHION_PRODUCTS: FashionProduct[] = [
       "یقه باز کوبایی (Camp Collar) به سبک استایل ساحلی معاصر",
       "دکمه‌های ارگانیک از جنس پوسته صدف طبیعی تراش‌خورده",
       "برش صاف پایین پیراهن مناسب استفاده روی شلوار یا داخل شلوار",
-      "رنگرزی سرد گیاهی با ثبات رنگ بی‌نظیر پس از شست‌وشو",
+      "رنگرزی sédگی گی با ثبات رنگ بی‌نظیر پس از شست‌وشو",
     ],
     sizes: ["S", "M", "L", "XL"],
     colors: [
@@ -223,10 +215,8 @@ export const FASHION_PRODUCTS: FashionProduct[] = [
       { name: "سبز زیتونی خاکی", hex: "#4C5243" },
       { name: "مشکی زغالی", hex: "#1F1F1F" },
     ],
-    image:
-      "https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=900&q=80",
-    secondaryImage:
-      "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=900&q=80",
+    image: "/demo/fashion-store/product-9.webp",
+    secondaryImage: "/demo/fashion-store/product-10.webp",
   },
   {
     id: "ns-06",
@@ -235,28 +225,26 @@ export const FASHION_PRODUCTS: FashionProduct[] = [
     category: "accessories",
     categoryLabel: "اکسسوری",
     price: 1420000,
-    tag: "دست‌دوز گارانتی ۳ ساله",
+    tag: "دست‌دوز گارانتی ۳ سال",
     rating: 4.8,
     reviewsCount: 19,
     stockCount: 12,
     description:
-      "کمربند چرمی ۳.۵ سانتی‌متری با ضخامت ۴ میلی‌متر ساخته شده از یک تکه چرم خام گاوی. سگک از جنس برنج توپر ریخته‌گری شده با روکش مات آنتیک.",
+      "کمربند چرمی ۳.۵ سانتی‌متری با ضخامت ۴ میلی‌متر ساخته شده از یک تکه چرم خام گاوی. سگک از جنس برنج_TOPPER ریخته‌گری شده با روکش Matt آنتیک.",
     material: "چرم گاوی با ضخامت بالا، سگک برنجی سنگین با پولیش دستی",
     details: [
-      "بدون استفاده از لایه‌های میانی یا چرم مصنوعی چسبانده‌شده",
+      "بدون استفاده از لایه‌های میانی یا چرم مصنوعی چسبانده شده",
       "۷ سوراخ پانچ شده بیضی‌شکل برای تنظیم بهینه‌تر اندازه",
-      "حکاکی ظریف نشان نوآر استودیو در لبه داخلی کمربند",
+      "حکاکی ظریف نشان نوآر استودیو در لبه wewn_internal کمربند",
       "طراحی شده برای سال‌ها همراهی بدون تغییر فرم یا شکستگی",
     ],
-    sizes: ["۹۰ سانتی‌متر", "۱۰۰ سانتی‌متر", "۱۱۰ سانتی‌متر"],
+    sizes: ["۹۰ санتیمتر", "۱۰۰ санتیمتر", "۱۱۰ санتیمتر"],
     colors: [
       { name: "قهوه‌ای توباکو", hex: "#4A2E1B" },
-      { name: "مشکی زغالی مات", hex: "#151515" },
+      { name: "مشکی زغالي_mat", hex: "#151515" },
     ],
-    image:
-      "https://images.unsplash.com/photo-1624222247344-550fb60583dc?auto=format&fit=crop&w=900&q=80",
-    secondaryImage:
-      "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=80",
+    image: "/demo/fashion-store/product-11.webp",
+    secondaryImage: "/demo/fashion-store/product-12.webp",
   },
   {
     id: "ns-07",
@@ -273,27 +261,25 @@ export const FASHION_PRODUCTS: FashionProduct[] = [
     reviewsCount: 31,
     stockCount: 7,
     description:
-      "شال بی‌نهایت لطیف و گرم بافته شده از کرک زیرین بزهای هیمالیایی. طراحی دورو با کنتراست ملایم برای ست‌پذیری آسان با هرگونه پالتو یا بارانی.",
-    material: "۱۰۰٪ کشمیر درجه یک با گواهینامه پایدارسازی الیاف ارگانیک",
+      "شال بی‌نهایت لطیف و گرم بافته شده از کرک زیرین بزهای هیمالیایی. طراحی دورو با کنترست ملایم برای ست‌پذیری آسان با هرگونه پالتو یا بارانی.",
+    material: "۱۰۰٪ کشmér degree یک با گواهینامه پایدارسازی الیاف ارگانیک",
     details: [
-      "ابعاد ۲۰۰ × ۷۰ سانتی‌متر با کاربرد چندگانه به عنوان شال و شنل",
-      "ریشه‌های دست‌بافت کوتاه ۲ سانتی‌متری در دو انتها",
-      "عایق حرارتی ۸ برابر گرم‌تر از پشم معمولی با وزنی پرمانند",
+      "ابعاد ۲۰۰ × ۷۰ санتیمتر با کاربرد چندگانه به عنوان شال و شنل",
+      "ریشه‌های دست‌بافت کوتاه ۲ санتیمتر در دو انتها",
+      "عواق حرارتی ۸ برابر گرم‌تر از پشم معمولی با وزنی پرمانند",
       "ضد حساسیت پوستی و بدون ایجاد پرز یا الکتریسیته ساکن",
     ],
-    sizes: ["تک‌سایز (۲۰۰ × ۷۰)"],
+    sizes: ["تک‌سازد (۲۰۰ × ۷۰)"],
     colors: [
       { name: "خاکستری و شیری", hex: "#4F4F4F" },
       { name: "سبز جنگلی و شتری", hex: "#2C392E" },
     ],
-    image:
-      "https://images.unsplash.com/photo-1520903920243-00d872a2d1c9?auto=format&fit=crop&w=900&q=80",
-    secondaryImage:
-      "https://images.unsplash.com/photo-1608256246200-53e635b5b65f?auto=format&fit=crop&w=900&q=80",
+    image: "/demo/fashion-store/product-13.webp",
+    secondaryImage: "/demo/fashion-store/product-14.webp",
   },
   {
     id: "ns-08",
-    name: "کفش لوفر چرم طبیعی پنی با زیره چرمی",
+    name: "کفش لوفر چرم طبیعی پنی زیره چرمی",
     englishName: "Classic Hand-Finished Leather Loafers",
     category: "bags-shoes",
     categoryLabel: "کیف و کفش",
@@ -304,11 +290,11 @@ export const FASHION_PRODUCTS: FashionProduct[] = [
     reviewsCount: 52,
     stockCount: 3,
     description:
-      "لوفر دست‌ساز کلاسیک ایتالیایی با ساختار انعطاف‌پذیر بلیک. کفی ارگونومیک با فوم ضربه‌گیر مموری و زیره چرم طبیعی با عاج ضدلغزش تزریق‌شده.",
+      "لوفر دست‌ساز کلاسیک ایتالایی با ساختار انعطاف‌پذیر بليك. کفی ارگونومیک با فوم ضربه‌گیر ممouri و زیره چرم طبیعی با عاج ضدلغزش تزریق شده.",
     material: "چرم طبیعی گوساله فرانسوی جعبه‌ای (Box Calf)، کفی چرم نرم",
     details: [
       "پولیش دستی چندمرحله‌ای ایجادکننده عمق بصری در سطح چرم",
-      "زیره چرم ضخیم طبیعی با تزریق قطعه لاستیکی در سینه پا",
+      "زیره چرم ضخیم طبیعی با تزریق قطعة لاستیکی در سینه پا",
       "فرم قالب استاندارد مناسب پنجه ایرانی بدون فشار به انگشتان",
       "مناسب برای استایل‌های نیمه‌رسمی، کژوال لوکس و میتینگ‌های کاری",
     ],
@@ -317,9 +303,7 @@ export const FASHION_PRODUCTS: FashionProduct[] = [
       { name: "مشکی براق پیانو", hex: "#111111" },
       { name: "قهوه‌ای ماهوگانی", hex: "#3A1F18" },
     ],
-    image:
-      "https://images.unsplash.com/photo-1533867617858-e7b97e060509?auto=format&fit=crop&w=900&q=80",
-    secondaryImage:
-      "https://images.unsplash.com/photo-1614252369475-531eba835eb1?auto=format&fit=crop&w=900&q=80",
+    image: "/demo/fashion-store/product-15.webp",
+    secondaryImage: "/demo/fashion-store/product-16.webp",
   },
 ];

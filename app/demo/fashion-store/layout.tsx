@@ -1,12 +1,4 @@
 import type { Metadata } from "next";
-import { Vazirmatn } from "next/font/google";
-
-const vazirmatn = Vazirmatn({
-  subsets: ["arabic", "latin"],
-  weight: ["300", "400", "500", "600", "700", "800"],
-  variable: "--font-vazirmatn",
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   title: {
@@ -33,7 +25,7 @@ export default function FashionStoreDemoLayout({
     <div
       dir="rtl"
       lang="fa"
-      className={`fashion-store-root ${vazirmatn.variable}`}
+      className="fashion-store-root"
     >
       {children}
     </div>
