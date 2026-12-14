@@ -2,20 +2,23 @@ import { Metadata } from "next";
 
 import PageContainer from "@/components/common/page-container";
 import SkillsCard from "@/components/skills/skills-card";
-import { pagesConfig } from "@/config/pages";
 import { skillGroups } from "@/config/skills";
+import { getServerLanguage } from "@/lib/i18n/server";
+import { getDictionary } from "@/lib/i18n/translations";
 
-export const metadata: Metadata = {
-  title: pagesConfig.skills.metadata.title,
-  description: pagesConfig.skills.metadata.description,
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const language = await getServerLanguage();
+  const t = getDictionary(language);
+
+  return {
+    title: t.pages.skills.metadata.title,
+    description: t.pages.skills.metadata.description,
+  };
+}
 
 export default function SkillsPage() {
   return (
-    <PageContainer
-      title={pagesConfig.skills.title}
-      description={pagesConfig.skills.description}
-    >
+    <PageContainer pageKey="skills">
       <SkillsCard groups={skillGroups} />
     </PageContainer>
   );

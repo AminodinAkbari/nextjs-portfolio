@@ -3,12 +3,15 @@
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
+import { useLanguage } from "@/providers/language-provider";
+
 const BUTTON_SIZE = 60;
 const BUTTON_BOTTOM = 20;
 const BUTTON_RIGHT = 20;
 
 export function IranVpnNotice() {
   const pathname = usePathname();
+  const { t } = useLanguage();
   const [show, setShow] = useState(false);
 
   useEffect(() => {
@@ -51,7 +54,10 @@ export function IranVpnNotice() {
 
         {/* Dashed slot itself */}
         <div className="absolute inset-0 flex items-center justify-center rounded-full border-2 border-dashed border-muted-foreground/50 bg-muted/20">
-          <span className="text-[10px] font-semibold text-muted-foreground">
+          <span
+            dir="ltr"
+            className="font-sans text-[10px] font-semibold text-muted-foreground"
+          >
             AI
           </span>
         </div>
@@ -86,7 +92,7 @@ export function IranVpnNotice() {
       {/* Speech bubble */}
       <div
         role="note"
-        className="fixed z-50 max-w-[230px] rounded-2xl border bg-background/95 p-3 pr-4 text-xs shadow-lg backdrop-blur sm:max-w-[280px]"
+        className="fixed z-50 max-w-[230px] rounded-2xl border bg-background/95 p-3 pe-4 text-xs shadow-lg backdrop-blur sm:max-w-[280px]"
         style={{
           bottom: BUTTON_BOTTOM + 4,
           right: BUTTON_RIGHT + BUTTON_SIZE + 48,
@@ -98,15 +104,15 @@ export function IranVpnNotice() {
             setShow(false);
           }}
           className="absolute -right-2 -top-2 flex h-5 w-5 items-center justify-center rounded-full border bg-background text-[10px] font-bold hover:bg-accent"
-          aria-label="Dismiss"
+          aria-label={t.vpnNotice.dismissAria}
         >
           ×
         </button>
 
-        <p className="leading-snug">
-          My AI assistant usually sits here — but it&apos;s not reachable
-          from Iran. <span className="font-semibold">Use a VPN</span> if
-          you want to chat with it. 😔
+        <p className="leading-relaxed text-start">
+          {t.vpnNotice.beforeBold}
+          <span className="font-semibold">{t.vpnNotice.boldText}</span>
+          {t.vpnNotice.afterBold}
         </p>
 
         <span

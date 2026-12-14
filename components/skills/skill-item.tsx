@@ -1,6 +1,5 @@
-import { SkillItemData } from "@/config/skills";
 import { Icons } from "@/components/common/icons";
-import { cn } from "@/lib/utils";
+import { SkillItemData } from "@/config/skills";
 
 interface SkillItemProps {
   skill: SkillItemData;
@@ -15,16 +14,22 @@ export default function SkillItem({ skill }: SkillItemProps) {
         {Icon ? (
           <Icon className="h-5 w-5" />
         ) : (
-          <span className="text-xs font-bold text-muted-foreground">
+          <span
+            dir="ltr"
+            className="font-sans text-xs font-bold text-muted-foreground"
+          >
             {skill.name.charAt(0)}
           </span>
         )}
       </div>
       <div className="min-w-0 flex-1">
-        <h3 className="truncate text-sm font-bold leading-tight sm:text-base">
+        <h3
+          dir="auto"
+          className="truncate text-start text-sm font-bold leading-tight sm:text-base"
+        >
           {skill.name}
         </h3>
-        <p className="mt-1 text-xs leading-snug text-muted-foreground sm:text-sm">
+        <p className="mt-1 text-xs leading-relaxed text-muted-foreground sm:text-sm">
           {skill.description}
         </p>
       </div>

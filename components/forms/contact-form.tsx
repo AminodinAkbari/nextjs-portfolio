@@ -1,6 +1,7 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useMemo } from "react";
 import { useForm } from "react-hook-form";
 import * as z from "zod";
 
@@ -17,24 +18,39 @@ import {
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { useModalStore } from "@/hooks/use-modal-store";
+import { useLanguage } from "@/providers/language-provider";
 
-const formSchema = z.object({
-  name: z.string().min(3, {
-    message: "Name must contain at least 3 characters.",
-  }),
-  email: z.string().email("Please enter a valid email."),
-  message: z.string().min(10, {
-    message: "Please write something more descriptive.",
-  }),
-  social: z.string().url().optional().or(z.literal("")),
-});
+interface ContactFormValues {
+  name: string;
+  email: string;
+  message: string;
+  social?: string;
+}
 
 export function ContactForm() {
   const storeModal = useModalStore();
+  const { t } = useLanguage();
 
-  // const [open, setOpen] = useState(false);
+  const formSchema = useMemo(
+    () =>
+      z.object({
+        name: z.string().min(3, {
+          message: t.contact.form.nameMinError,
+        }),
+        email: z.string().email(t.contact.form.emailInvalidError),
+        message: z.string().min(10, {
+          message: t.contact.form.messageMinError,
+        }),
+        social: z
+          .string()
+          .url(t.contact.form.socialInvalidError)
+          .optional()
+          .or(z.literal("")),
+      }),
+    [t]
+  );
 
-  const form = useForm<z.infer<typeof formSchema>>({
+  const form = useForm<ContactFormValues>({
     resolver: zodResolver(formSchema),
     defaultValues: {
       name: "",
@@ -44,8 +60,7 @@ export function ContactForm() {
     },
   });
 
-  // 2. Define a submit handler.
-  async function onSubmit(values: z.infer<typeof formSchema>) {
+  async function onSubmit(values: ContactFormValues) {
     try {
       const response = await fetch("/api/contact", {
         method: "POST",
@@ -59,9 +74,8 @@ export function ContactForm() {
 
       if (response.status === 200) {
         storeModal.onOpen({
-          title: "Thankyou!",
-          description:
-            "Your message has been received! I appreciate your contact and will get back to you shortly.",
+          title: t.contact.form.successTitle,
+          description: t.contact.form.successDescription,
           icon: Icons.successAnimated,
         });
       }
@@ -81,13 +95,13 @@ export function ContactForm() {
           name="name"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Name</FormLabel>
+              <FormLabel>{t.contact.form.nameLabel}</FormLabel>
               <FormControl>
-                <Input placeholder="Enter your name" {...field} />
+                <Input
+                  placeholder={t.contact.form.namePlaceholder}
+                  {...field}
+                />
               </FormControl>
-              {/* <FormDescription>
-                                This is your public display name.
-                            </FormDescription> */}
               <FormMessage />
             </FormItem>
           )}
@@ -97,9 +111,15 @@ export function ContactForm() {
           name="email"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Email</FormLabel>
+              <FormLabel>{t.contact.form.emailLabel}</FormLabel>
               <FormControl>
-                <Input placeholder="Enter your email" {...field} />
+                <Input
+                  type="email"
+                  dir="ltr"
+                  className="rtl:placeholder:text-right"
+                  placeholder={t.contact.form.emailPlaceholder}
+                  {...field}
+                />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -110,9 +130,12 @@ export function ContactForm() {
           name="message"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Message</FormLabel>
+              <FormLabel>{t.contact.form.messageLabel}</FormLabel>
               <FormControl>
-                <Textarea placeholder="Enter your message" {...field} />
+                <Textarea
+                  placeholder={t.contact.form.messagePlaceholder}
+                  {...field}
+                />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -123,18 +146,21 @@ export function ContactForm() {
           name="social"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Social (optional)</FormLabel>
+              <FormLabel>{t.contact.form.socialLabel}</FormLabel>
               <FormControl>
-                <Input placeholder="Link for social account" {...field} />
+                <Input
+                  type="url"
+                  dir="ltr"
+                  className="rtl:placeholder:text-right"
+                  placeholder={t.contact.form.socialPlaceholder}
+                  {...field}
+                />
               </FormControl>
-              {/* <FormDescription>
-                                This is your public display name.
-                            </FormDescription> */}
               <FormMessage />
             </FormItem>
           )}
         />
-        <Button type="submit">Submit</Button>
+        <Button type="submit">{t.contact.form.submit}</Button>
       </form>
     </Form>
   );

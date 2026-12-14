@@ -12,6 +12,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { cn } from "@/lib/utils";
+import { useLanguage } from "@/providers/language-provider";
 
 interface TabItem {
   value: string;
@@ -30,6 +31,7 @@ export function ResponsiveTabs({
   defaultValue,
   className,
 }: ResponsiveTabsProps) {
+  const { dir, t } = useLanguage();
   const [activeTab, setActiveTab] = React.useState(
     defaultValue || items[0]?.value
   );
@@ -39,10 +41,10 @@ export function ResponsiveTabs({
     <div className={cn("w-full", className)}>
       {/* Mobile: Dropdown */}
       <div className="md:hidden mb-4">
-        <DropdownMenu>
+        <DropdownMenu dir={dir}>
           <DropdownMenuTrigger asChild>
             <Button variant="outline" className="w-full justify-between">
-              {activeItem?.label || "Select option"}
+              {activeItem?.label || t.common.selectOption}
               <ChevronDown className="h-4 w-4" />
             </Button>
           </DropdownMenuTrigger>
@@ -65,7 +67,12 @@ export function ResponsiveTabs({
 
       {/* Desktop: Tabs */}
       <div className="hidden md:block">
-        <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
+        <Tabs
+          dir={dir}
+          value={activeTab}
+          onValueChange={setActiveTab}
+          className="w-full"
+        >
           <TabsList className="grid w-full grid-cols-3">
             {items.map((item) => (
               <TabsTrigger key={item.value} value={item.value}>

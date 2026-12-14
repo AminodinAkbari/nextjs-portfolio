@@ -56,6 +56,7 @@ module.exports = {
       fontFamily: {
         sans: ["var(--font-sans)", ...fontFamily.sans],
         heading: ["var(--font-heading)", ...fontFamily.sans],
+        persian: ["var(--font-vazirmatn)", ...fontFamily.sans],
       },
       borderRadius: {
         lg: "var(--radius)",

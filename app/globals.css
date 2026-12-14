@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 ol, ul, menu {
-  padding-left: 30px;
+  padding-inline-start: 30px;
 }
 
 @keyframes iran-slide-arrow {
@@ -285,6 +285,22 @@ ol, ul, menu {
     font-feature-settings:
       "rlig"1,
       "calt"1;
+  }
+
+  html[lang="fa"] body:not(:has(.party-shop-root)):not(:has(.fashion-store-root)):not(:has(.jewerly-store-root)) {
+    font-family: var(--font-vazirmatn), var(--font-sans), system-ui, sans-serif;
+    letter-spacing: 0;
+  }
+
+  html[lang="fa"] body:not(:has(.party-shop-root)):not(:has(.fashion-store-root)):not(:has(.jewerly-store-root)) .font-heading {
+    font-family: var(--font-vazirmatn), var(--font-heading), system-ui, sans-serif;
+    font-weight: 700;
+    letter-spacing: 0;
+  }
+
+  html[lang="fa"] body:not(:has(.party-shop-root)):not(:has(.fashion-store-root)):not(:has(.jewerly-store-root)) .tracking-tight,
+  html[lang="fa"] body:not(:has(.party-shop-root)):not(:has(.fashion-store-root)):not(:has(.jewerly-store-root)) .tracking-wide {
+    letter-spacing: 0;
   }
 }
 

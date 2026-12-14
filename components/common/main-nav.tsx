@@ -8,11 +8,12 @@ import * as React from "react";
 
 import { Icons } from "@/components/common/icons";
 import { MobileNav } from "@/components/common/mobile-nav";
-import { siteConfig } from "@/config/site";
+import { MainNavItem } from "@/config/routes";
 import { cn } from "@/lib/utils";
+import { useLanguage } from "@/providers/language-provider";
 
 interface MainNavProps {
-  items?: any[];
+  items?: MainNavItem[];
   children?: React.ReactNode;
 }
 
@@ -41,6 +42,7 @@ export function MainNav({ items, children }: MainNavProps) {
   const segment = useSelectedLayoutSegment();
   const [showMobileMenu, setShowMobileMenu] = React.useState<boolean>(false);
   const pathname = usePathname();
+  const { language, t } = useLanguage();
 
   React.useEffect(() => {
     setShowMobileMenu(false);
@@ -53,9 +55,15 @@ export function MainNav({ items, children }: MainNavProps) {
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.5 }}
       >
-        <Link href="/" className="hidden items-center space-x-2 md:flex">
-          <span className={cn(norican.className, "text-2xl")}>
-            {siteConfig.authorName}
+        <Link href="/" className="hidden items-center gap-2 md:flex">
+          <span
+            className={cn(
+              language === "fa"
+                ? "font-persian text-xl font-bold"
+                : cn(norican.className, "text-2xl")
+            )}
+          >
+            {t.site.authorName}
           </span>
         </Link>
       </motion.div>
@@ -63,7 +71,7 @@ export function MainNav({ items, children }: MainNavProps) {
         <nav className="hidden gap-6 md:flex items-center">
           {items?.map((item, index) => (
             <motion.div
-              key={index}
+              key={item.href}
               custom={index}
               initial="hidden"
               animate="visible"
@@ -81,20 +89,23 @@ export function MainNav({ items, children }: MainNavProps) {
                   item.disabled && "cursor-not-allowed opacity-80"
                 )}
               >
-                {item.title}
+                {t.nav[item.navKey]}
               </Link>
             </motion.div>
           ))}
         </nav>
       ) : null}
       <motion.button
-        className="flex items-center space-x-2 md:hidden"
+        type="button"
+        aria-label={t.nav.openMenuAria}
+        aria-expanded={showMobileMenu}
+        className="flex items-center gap-2 md:hidden"
         onClick={() => setShowMobileMenu(!showMobileMenu)}
         whileHover={{ scale: 1.05 }}
         whileTap={{ scale: 0.95 }}
       >
         {showMobileMenu ? <Icons.close /> : <Icons.menu />}
-        <span className="font-bold">Menu</span>
+        <span className="font-bold">{t.nav.menu}</span>
       </motion.button>
       {showMobileMenu && items && (
         <MobileNav items={items}>{children}</MobileNav>
