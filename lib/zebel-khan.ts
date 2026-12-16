@@ -35,6 +35,27 @@ export interface BalloonGalleryItem {
   imageSrc: string;
 }
 
+export interface ZebelSpotlightBanner {
+  id: string;
+  kicker: string;
+  headline: string;
+  description: string;
+  ctaLabel: string;
+  targetCategory: Exclude<ZebelCategoryId, "all">;
+  imageSrc: string;
+  imageAlt: string;
+  /** Desktop image placement in RTL layout; mobile always stacks photo on top */
+  desktopImageSide: "left" | "right";
+  outerFrameBg: string;
+  panelBg: string;
+  textColor: string;
+  subtextColor: string;
+  kickerBg: string;
+  kickerText: string;
+  ctaBg: string;
+  ctaText: string;
+}
+
 export interface BalloonPackage {
   id: string;
   title: string;
@@ -313,6 +334,49 @@ export const ZEBEL_PRODUCTS: ZebelProduct[] = [
   },
 ];
 
+export const ZEBEL_SPOTLIGHTS: ZebelSpotlightBanner[] = [
+  {
+    id: "spotlight-travel-mugs",
+    kicker: "پرفروش‌ترین‌ها",
+    headline: "تراول ماگ‌های پاستلی همیشه همراهت",
+    description:
+      "از ماگ‌های دوجداره تا مدل‌های نی‌دار پینترستی؛ نوشیدنی سرد و گرمت رو با استایل دلخواهت همه‌جا ببر.",
+    ctaLabel: "مشاهده تراول ماگ‌ها",
+    targetCategory: "travel-mug",
+    imageSrc: "/demo/zebel-khan/mug-2.jpg",
+    imageAlt: "تراول ماگ و ماگ پاستلی پینترستی فروشگاه زبل خان",
+    desktopImageSide: "left",
+    outerFrameBg: "#88D4C6",
+    panelBg: "#7E85D8",
+    textColor: "#FFFFFF",
+    subtextColor: "#F3F4FF",
+    kickerBg: "rgba(255, 255, 255, 0.2)",
+    kickerText: "#FFFFFF",
+    ctaBg: "#FFFFFF",
+    ctaText: "#2E2A5A",
+  },
+  {
+    id: "spotlight-stationery-backpacks",
+    kicker: "کالکشن پینترستی",
+    headline: "کوله‌پشتی و تحریر فانتزی استایلیش",
+    description:
+      "ترکیب کوله‌های ترندی کره‌ای و لوازم تحریر پاستلی، برای روزهایی که پرانرژی‌تر و رنگی‌تر شروع می‌شن.",
+    ctaLabel: "مشاهده کوله‌پشتی‌ها",
+    targetCategory: "backpack",
+    imageSrc: "/demo/zebel-khan/backpack-2.jpg",
+    imageAlt: "کوله‌پشتی فانتزی و لوازم تحریر پاستلی زبل خان",
+    desktopImageSide: "right",
+    outerFrameBg: "#F6A8CA",
+    panelBg: "#FFE4B8",
+    textColor: "#2B2752",
+    subtextColor: "#4A4472",
+    kickerBg: "#FFFFFF",
+    kickerText: "#D84B87",
+    ctaBg: "#2B2752",
+    ctaText: "#FFFFFF",
+  },
+];
+
 export const BALLOON_SECTION_INFO = {
   eyebrow: "خدمات ویژه جشن و مراسم زبل خان",
   title: "بادکنک‌آرایی تولد و مراسم‌ها با استایل پینترستی",
@@ -322,22 +386,22 @@ export const BALLOON_SECTION_INFO = {
 
 export const BALLOON_GALLERY: BalloonGalleryItem[] = [
   {
-    id: "balloon-luxury-custom",
-    title: "طاق بادکنک پاستلی، کروم طلایی و گل‌آرایی مراسم",
+    id: "balloon-pastel-arch-setup",
+    title: "طاق بادکنک پاستلی و بوبو به همراه میز کیک تولد",
     tag: "ترند پینترستی",
-    imageSrc: "/demo/zebel-khan/balloon-3.jpg",
+    imageSrc: "/demo/zebel-khan/balloon-1.jpg",
   },
   {
-    id: "balloon-pastel-bouquet",
-    title: "استند و بوکت بادکنک ماکارون نعنایی و گل‌بهی",
+    id: "balloon-organic-garland",
+    title: "ریسه و آرک ارگانیک بادکنک پاستلی و کروم طلایی",
     tag: "مناسب عکاسی",
     imageSrc: "/demo/zebel-khan/balloon-2.jpg",
   },
   {
-    id: "balloon-colorful-party",
-    title: "بادکنک‌آرایی رنگی جشن تولد و دورهمی",
-    tag: "پکیج اقتصادی",
-    imageSrc: "/demo/zebel-khan/balloon-1.jpg",
+    id: "balloon-modern-backdrop",
+    title: "بک‌گراند مدرن تولد با استند کیک و طاق بادکنک",
+    tag: "اجرای در محل",
+    imageSrc: "/demo/zebel-khan/balloon-3.jpg",
   },
 ];
 

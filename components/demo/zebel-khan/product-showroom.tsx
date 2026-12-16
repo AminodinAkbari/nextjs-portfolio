@@ -1,8 +1,10 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import { MessageCircle, Sparkles } from "lucide-react";
+
+import { ZEBEL_CATEGORY_SELECT_EVENT } from "@/components/demo/zebel-khan/product-spotlights";
 
 import {
   buildProductWhatsAppUrl,
@@ -42,6 +44,19 @@ const BADGE_STYLES: Record<
 
 export function ProductShowroom() {
   const [activeCategory, setActiveCategory] = useState<ZebelCategoryId>("all");
+
+  useEffect(() => {
+    const onSelectCategory = (event: Event) => {
+      const customEvent = event as CustomEvent<ZebelCategoryId>;
+      if (customEvent.detail) {
+        setActiveCategory(customEvent.detail);
+      }
+    };
+    window.addEventListener(ZEBEL_CATEGORY_SELECT_EVENT, onSelectCategory);
+    return () => {
+      window.removeEventListener(ZEBEL_CATEGORY_SELECT_EVENT, onSelectCategory);
+    };
+  }, []);
 
   const filteredProducts = useMemo(() => {
     if (activeCategory === "all") {
